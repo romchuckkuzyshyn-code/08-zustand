@@ -1,7 +1,5 @@
 'use client';
 
-import Modal from '@/components/Modal/Modal';
-import NoteForm from '@/components/NoteForm/NoteForm';
 import Pagination from '@/components/Pagination/Pagination';
 import SearchBox from '@/components/SearchBox/SearchBox';
 import { fetchNotes } from '@/lib/api';
@@ -10,6 +8,7 @@ import { useState } from 'react';
 import { useDebounce } from 'use-debounce';
 import css from '@/app/notes/filter/[...slug]/page.module.css';
 import NoteList from '@/components/NoteList/NoteList';
+import Link from 'next/link';
 
 interface NotesClientProps {
   category: string | undefined;
@@ -18,7 +17,7 @@ interface NotesClientProps {
 export default function NotesClient({ category }: NotesClientProps) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
-  const [isOpenModal, setIsOpenModal] = useState(false);
+
   const perPage = 12;
 
   const [value] = useDebounce(search, 500);
@@ -40,13 +39,6 @@ export default function NotesClient({ category }: NotesClientProps) {
     setPage(1);
   };
 
-  const openModal = () => {
-    setIsOpenModal(true);
-  };
-
-  const closeModal = () => {
-    setIsOpenModal(false);
-  };
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
@@ -58,16 +50,11 @@ export default function NotesClient({ category }: NotesClientProps) {
             page={page}
           />
         )}
-        <button className={css.button} onClick={openModal}>
+        <Link href="/notes/action/create" className={css.button}>
           Create note
-        </button>
+        </Link>
       </header>
       {notesResponse.length > 0 && <NoteList notes={notesResponse} />}
-      {isOpenModal && (
-        <Modal closeModal={closeModal}>
-          <NoteForm closeModal={closeModal} />
-        </Modal>
-      )}
     </div>
   );
 }
