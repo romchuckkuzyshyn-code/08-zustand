@@ -23,7 +23,7 @@ export async function generateMetadata({
     openGraph: {
       title: `Note: ${note.title}`,
       description: `${note.content.slice(0, 30)}`,
-      url: `http://localhost:3000/notes/${note}`,
+      url: `http://localhost:3000/notes/${note.id}`,
       images: [
         {
           url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',

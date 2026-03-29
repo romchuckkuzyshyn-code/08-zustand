@@ -3,13 +3,13 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 interface NotesDraft {
-  title?: string;
-  content?: string;
-  tag?: Tag;
+  title: string;
+  content: string;
+  tag: Tag;
 }
 
 interface DraftStoreProps {
-  notesDraft: NotesDraft;
+  draft: NotesDraft;
   setNotesDraft: (body: NotesDraft) => void;
   clearNotesDraft: () => void;
 }
@@ -18,13 +18,13 @@ export const useDraftStore = create<DraftStoreProps>()(
   persist(
     setStore => {
       return {
-        notesDraft: {},
+        draft: { title: '', content: '', tag: 'Todo' },
         setNotesDraft: body => {
-          setStore({ notesDraft: body });
+          setStore({ draft: body });
         },
         clearNotesDraft: () => {
           setStore({
-            notesDraft: {
+            draft: {
               title: '',
               content: '',
               tag: 'Todo',

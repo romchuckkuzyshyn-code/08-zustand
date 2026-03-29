@@ -17,7 +17,7 @@ export interface NotesFormValues {
 
 const NoteForm = () => {
   const queryClient = useQueryClient();
-  const notesDraft = useDraftStore(s => s.notesDraft);
+  const notesDraft = useDraftStore(s => s.draft);
   const setNotesDraft = useDraftStore(s => s.setNotesDraft);
   const clearNotesDraft = useDraftStore(s => s.clearNotesDraft);
   const router = useRouter();
@@ -42,9 +42,9 @@ const NoteForm = () => {
 
   function handleSubmit() {
     const body: NotesFormValues = {
-      title: notesDraft.title || '',
-      content: notesDraft.content || '',
-      tag: notesDraft.tag ?? 'Todo',
+      title: notesDraft.title,
+      content: notesDraft.content,
+      tag: notesDraft.tag,
     };
     mutate(body);
   }
