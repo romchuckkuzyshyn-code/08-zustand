@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import css from './Page.module.css';
+import css from './page.module.css';
 
 export const metadata: Metadata = {
   title: '404 - Page not found',
